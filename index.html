@@ -258,6 +258,8 @@ html.a11y-no-motion *,html.a11y-no-motion *::before,html.a11y-no-motion *::after
 .app .hero .meta-date{font-size:30px}
 .app .hero-btn{padding:16px 36px;font-size:15px;margin-top:28px}
 .app section{padding:44px 24px}
+p,li,blockquote,.chip,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
 .app .studio{padding-top:0;padding-bottom:28px}
 .app .teacher{padding-top:32px}
 .app h2{font-size:28px;margin-bottom:20px}
@@ -476,5 +478,17 @@ html.a11y-no-motion *,html.a11y-no-motion *::before,html.a11y-no-motion *::after
 </script>
 
 </div>
+<script>
+/* Widow fix: join the last two words of every line-ending text run with a non-breaking space. */
+(function(){
+  var blocks=document.querySelectorAll('p,h1,h2,h3,li,blockquote,figcaption,.chip,.tag,.btn,.hero-btn,dt,dd,.sig');
+  function lastText(el){for(var i=el.childNodes.length-1;i>=0;i--){var n=el.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim())return n;if(n.nodeType===1&&n.tagName!=='BR'){var t=lastText(n);if(t)return t;}}return null;}
+  function fix(t){if(!t)return;var v=t.nodeValue.replace(/\s+$/,'');var i=v.lastIndexOf(' ');if(i>0&&v.length-i<=18)t.nodeValue=v.slice(0,i)+' '+v.slice(i+1)+t.nodeValue.slice(v.length);}
+  blocks.forEach(function(b){
+    fix(lastText(b));
+    b.querySelectorAll('br').forEach(function(br){var n=br.previousSibling;while(n&&!(n.nodeType===3&&n.nodeValue.trim())){n=n.nodeType===1?lastText(n):n.previousSibling;}fix(n);});
+  });
+})();
+</script>
 </body>
 </html>

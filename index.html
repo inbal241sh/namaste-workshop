@@ -459,10 +459,10 @@ h1,h2,h3{text-wrap:balance}
 
 <script>
 (function(){
-  // Countdown to the workshop (local time). Hidden once the date has passed.
+  // Countdown to the workshop by calendar days (local time), so it drops at midnight. Hidden once the date has passed.
   var el=document.getElementById('countdown');if(!el)return;
-  var target=new Date(2026,11,25,13,0,0),now=new Date();
-  var days=Math.ceil((target-now)/86400000);
+  var target=new Date(2026,11,25),n=new Date(),now=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var days=Math.round((target-now)/86400000);
   if(days<0)return;
   el.innerHTML=days===0?'זה היום':days===1?'מחר':'עוד <b>'+days+'</b> ימים לסדנה';
   el.hidden=false;
